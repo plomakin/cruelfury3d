@@ -24,12 +24,13 @@ Storm up the neon-drenched cyberpunk megatower **Heskel Plaza** in **Cruel Fury 
 - **Built for Ubuntu Touch & Convergence:**
   - Simultaneous multi-touch controls (floating left thumbstick, precision right freelook, drag-to-aim while holding `FIRE`)
   - Full **Mouse & Keyboard** support: `WASD`/Arrows move, smooth hover mouselook (no click-drag needed), `LMB` fire, `RMB` Fan burst, `F`/`MMB` Mighty Boot, `Space` Dash, `E` Interact, `1–4` / Mouse Wheel weapons, plus `Tab` / Settings **Touch HUD (`Auto / ON / OFF`)**
-  - Instant **90° Widescreen Landscape** toggle (works even with portrait rotation-lock enabled)
+  - Edge-to-edge **Full-Screen** mode + instant **90° Widescreen Landscape** toggle (works even with portrait rotation-lock enabled)
   - Optional **Gyroscope Aim Assist** & **Lomiri Haptic Rumble**
   - Real-time procedural 140 BPM darksynth soundtrack & retro shooter SFX
 
-## v1.1.0 Changelog (Copy-Paste into OpenStore)
-- Full mouse and keyboard support for Ubuntu Touch convergence, tablets, and desktop mode:
+## v1.1.1 Changelog (Copy-Paste into OpenStore)
+- **True Edge-to-Edge Full-Screen Mode:** Uses `Window.FullScreen` + Lomiri/Mir Staged-mode flags cleanly hiding the top indicator bar (`F11` toggles windowed/fullscreen in desktop mode), plus deferred sensor startup for instant launch stability.
+- **Full Mouse & Keyboard Support** for Ubuntu Touch convergence, tablets, and desktop mode:
   - **Movement:** `WASD` and Arrow keys (`Left`/`Right` turn cleanly or hold `Alt` to strafe).
   - **Mouselook:** Smooth free-aim on mouse hover/motion (no click-and-drag required), with auto-detected cursor warping plus smooth screen-edge turning fallback on Wayland/Mir.
   - **Actions:** `LMB` / `Ctrl` / `Enter` Fire, `RMB` / `R` Fan burst, `F` / `Q` / `MMB` Mighty Boot, `Space` / `Shift` Dash, `E` Interact, `1–4` / `[` `]` / Mouse Wheel weapon switch, `Esc` / `P` Pause.

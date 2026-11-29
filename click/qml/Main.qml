@@ -7,8 +7,11 @@ import CruelFury 1.0
 Window {
     id: rootWin
     visible: true
-    width: units.gu(45)
-    height: units.gu(80)
+    visibility: Window.FullScreen
+    // Lomiri/Mir Staged-mode fullscreen flag (0x00800000) hides the top indicator panel edge-to-edge
+    flags: Qt.Window | 0x00800000
+    width: Screen.width > 0 ? Screen.width : units.gu(45)
+    height: Screen.height > 0 ? Screen.height : units.gu(80)
     title: "Cruel Fury 3D"
     color: "#090412"
 
@@ -16,6 +19,25 @@ Window {
     property bool showTitleScreen: true
     property int touchHudMode: 0 // 0=Auto, 1=Always On, 2=Always Off
     readonly property bool showTouchControls: touchHudMode === 1 || (touchHudMode === 0 && !game.desktopInputActive)
+    property bool sensorReady: false
+    property bool userWantsWindowed: false
+
+    Component.onCompleted: {
+        rootWin.visibility = Window.FullScreen
+        rootWin.showFullScreen()
+    }
+
+    Timer {
+        interval: 300
+        running: true
+        repeat: false
+        onTriggered: {
+            rootWin.sensorReady = true
+            if (!rootWin.userWantsWindowed && rootWin.visibility !== Window.FullScreen) {
+                rootWin.visibility = Window.FullScreen
+            }
+        }
+    }
 
     Connections {
         target: Qt.application
@@ -25,13 +47,15 @@ Window {
                 if (!showTitleScreen) {
                     game.paused = true
                 }
+            } else if (!rootWin.userWantsWindowed && rootWin.visibility !== Window.FullScreen) {
+                rootWin.visibility = Window.FullScreen
             }
         }
     }
 
     Loader {
         id: gyroLoader
-        active: game.gyroEnabled && !rootWin.showTitleScreen && !game.paused
+        active: rootWin.sensorReady && game.gyroEnabled && !rootWin.showTitleScreen && !game.paused
         sourceComponent: Component {
             Gyroscope {
                 active: true
@@ -79,6 +103,16 @@ Window {
                     event.accepted = true
                 } else if (event.key === Qt.Key_Tab) {
                     rootWin.touchHudMode = (rootWin.touchHudMode + 1) % 3
+                    event.accepted = true
+                } else if (event.key === Qt.Key_F11) {
+                    if (rootWin.visibility === Window.FullScreen) {
+                        rootWin.userWantsWindowed = true
+                        rootWin.visibility = Window.Windowed
+                    } else {
+                        rootWin.userWantsWindowed = false
+                        rootWin.visibility = Window.FullScreen
+                        rootWin.showFullScreen()
+                    }
                     event.accepted = true
                 } else {
                     game.handleKeyEvent(event.key, true)
